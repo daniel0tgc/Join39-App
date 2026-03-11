@@ -1,0 +1,16 @@
+{
+  "name": "join39-dispatcher",
+  "version": "1.0.0",
+  "description": "Join39 Smart Dispatcher - central router app",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

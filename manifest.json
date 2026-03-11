@@ -1,0 +1,34 @@
+{
+  "name": "insight-dispatcher",
+  "category": "data",
+  "apiEndpoint": "https://your-deployed-server.com/api/dispatcher",
+  "httpMethod": "POST",
+  "auth": {
+    "type": "none"
+  },
+  "functionDefinition": {
+    "name": "get_data_insights",
+    "description": "Use this tool whenever the user asks for data insights, health or wellness metrics, or summarized data over a period. Call it when they request sleep insights, or any metric-based summary for a specific user and timeframe. You must supply the user's ID, the metric they want (e.g. 'sleep'), and the timeframe (e.g. 'last 7 days', 'today').",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique identifier of the user whose insights are requested."
+        },
+        "metric": {
+          "type": "string",
+          "description": "The type of insight or metric requested (e.g. 'sleep'). Must be a supported metric name."
+        },
+        "timeframe": {
+          "type": "string",
+          "description": "The time period for the data (e.g. 'last 7 days', 'today', 'this week')."
+        }
+      },
+      "required": ["userId", "metric", "timeframe"]
+    }
+  },
+  "responseMapping": {
+    "resultPath": "result"
+  }
+}
